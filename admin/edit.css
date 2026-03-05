@@ -1,0 +1,401 @@
+/* Main admin styling */
+:root {
+    --primary-color: #3498db;
+    --primary-dark: #2980b9;
+    --secondary-color: #f5f5f5;
+    --accent-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --text-color: #333;
+    --border-color: #ddd;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --radius: 6px;
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+  
+  /* Product form styling */
+  .product-form {
+    max-width: 1200px;
+    margin: 2rem auto;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+  }
+  
+  .product-form h2 {
+    margin-top: 0;
+    color: var(--primary-dark);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .form-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .form-group {
+    flex: 1 1 300px;
+    margin-bottom: 1.5rem;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+  }
+  
+  input[type="text"],
+  input[type="number"],
+  input[type="file"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+  }
+  
+  input[type="color"] {
+    height: 40px;
+    width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+  }
+  
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+  
+  /* File upload styling */
+  .file-upload-container {
+    margin-top: 0.5rem;
+  }
+  
+  input[type="file"] {
+    background-color: var(--secondary-color);
+    padding: 0.75rem;
+    cursor: pointer;
+  }
+  
+  .image-preview, .video-preview, .model-preview {
+    margin-top: 1rem;
+    background-color: var(--secondary-color);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-align: center;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border: 1px dashed var(--border-color);
+  }
+  
+  .image-preview img {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: var(--radius);
+  }
+  
+  .image-preview p, .video-preview p, .model-preview p {
+    margin-top: 0.5rem;
+    color: #777;
+    font-size: 0.9rem;
+  }
+  
+  /* Video background styling */
+  .video-bg-container {
+    margin-top: 0.5rem;
+  }
+  
+  .video-upload {
+    flex: 2;
+  }
+  
+  .color-picker {
+    flex: 1;
+  }
+  
+  .video-preview video {
+    max-width: 100%;
+    border-radius: var(--radius);
+  }
+  
+  .gradient-colors {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .gradient-color {
+    flex: 1;
+  }
+  
+  #gradientColorInputs, #linearOptions, #radialOptions {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: var(--secondary-color);
+    border-radius: var(--radius);
+  }
+  
+  /* 3D model preview */
+  .model-upload-container {
+    margin-top: 0.5rem;
+  }
+  
+  model-viewer {
+    width: 100%;
+    height: 300px;
+    background-color: var(--secondary-color);
+    border-radius: var(--radius);
+  }
+  
+  .model-info {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #777;
+  }
+  
+  /* Specifications table */
+  .specs-table {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+  }
+  
+  th, td {
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+  }
+  
+  th {
+    background-color: var(--secondary-color);
+    text-align: left;
+    font-weight: 500;
+  }
+  
+  /* Technical specifications */
+  .tech-spec-item {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background-color: var(--secondary-color);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+  }
+  
+  .tech-spec-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .tech-spec-img-container {
+    flex: 1 1 250px;
+  }
+  
+  .tech-spec-content {
+    flex: 2 1 400px;
+  }
+  
+  .tech-spec-img-preview {
+    margin-top: 1rem;
+    background-color: #fff;
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-align: center;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border: 1px dashed var(--border-color);
+  }
+  
+  .tech-spec-img-preview img {
+    max-width: 100%;
+    max-height: 150px;
+    border-radius: var(--radius);
+  }
+  
+  .tech-spec-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+  }
+  
+  /* Related products */
+  .related-products-container {
+    margin-top: 0.5rem;
+  }
+  
+  .related-products-list {
+    margin-bottom: 1rem;
+  }
+  
+  .related-product-item {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    align-items: center;
+  }
+  
+  .related-product-select {
+    flex: 1;
+  }
+  
+  /* Buttons */
+  button {
+    cursor: pointer;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 500;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+  
+  .add-spec-btn, .add-tech-spec-btn, .add-related-btn {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .add-spec-btn:hover, .add-tech-spec-btn:hover, .add-related-btn:hover {
+    background-color: #e0e0e0;
+  }
+  
+  .remove-tech-spec-btn {
+    background-color: var(--danger-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .remove-tech-spec-btn:hover {
+    background-color: #c0392b;
+  }
+  
+  .remove-btn {
+    background-color: var(--danger-color);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 1.2rem;
+  }
+  
+  .remove-btn:hover {
+    background-color: #c0392b;
+  }
+  
+  .submit-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    display: block;
+    margin: 2rem auto 0;
+  }
+  
+  .submit-btn:hover {
+    background-color: var(--primary-dark);
+  }
+  
+  .submit-btn:disabled {
+    background-color: #95a5a6;
+    cursor: not-allowed;
+  }
+  
+  /* Loader */
+  .loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--secondary-color);
+    border-top: 5px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .product-form {
+      padding: 1.5rem;
+      margin: 1rem;
+    }
+  
+    .form-group {
+      flex: 1 1 100%;
+    }
+    
+    .tech-spec-row {
+      flex-direction: column;
+    }
+  
+    .tech-spec-img-container,
+    .tech-spec-content {
+      flex: 1 1 100%;
+    }
+    
+    .submit-btn {
+      width: 100%;
+    }
+  }

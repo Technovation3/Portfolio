@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Technovation</title>
+    <link href="../images/tecpn.png" rel="shortcut icon" type="image/x-icon" />
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+
+    <div class="admin-login-container">
+        <div class="admin-login-box">
+            <img src="../images/techno black logo-Photoroom.png" alt="Technovation Logo" class="admin-logo">
+            <h2>Admin Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+    import { supabase } from '../supabase.js'
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault()
+
+        const email = document.getElementById('email').value.trim()
+        const password = document.getElementById('password').value.trim()
+
+        try {
+            // ✅ Use actual input values
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email,
+                password
+            })
+
+            if (error) throw error
+
+            // ✅ Get the logged-in user's metadata
+            const { data: userDetails, error: userError } = await supabase.auth.getUser()
+            if (userError) throw userError
+
+            const role = userDetails.user?.app_metadata?.role
+
+            // ✅ Check if user is admin
+            if (role !== 'admin') {
+                alert("Access denied. Only admins can log in.")
+                await supabase.auth.signOut()
+                return
+            }
+
+            // ✅ Store session and redirect
+            localStorage.setItem('adminSession', JSON.stringify(data.session))
+            window.location.href = 'dashboard.html'
+
+        } catch (error) {
+            alert(error.message)
+        }
+    })
+</script>
+
+    
+    
+</body>
+</html> 
